@@ -13,7 +13,8 @@ Installation
 
 Usage
 =====
-Add a feedaround feed to ~/.newsboat/urls
+Add a feedaround feed to `~/.newsboat/urls`. The doublequotes on both sides are
+required.
 
 `"exec:feedaround https://sonar21.com/feed"`
 
