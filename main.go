@@ -23,29 +23,39 @@ package main
 
 import (
 	"fmt"
+	"io"
 	"log"
 	"os"
 
-	"github.com/enetx/g"
-	"github.com/enetx/surf"
+	"codeberg.org/enetx/surf"
 )
 
 func main() {
 	if len(os.Args) < 2 {
 		log.Fatal("feedaround requires a URL as its argument")
 	}
-	u := g.String(os.Args[1])
+	u := os.Args[1]
 
 	surfClient := surf.NewClient().
 		Builder().
-		Impersonate().FireFox().
+		Impersonate().Firefox().
 		Session().
-		Build()
+		Build().
+		Unwrap().
+		Std()
 
-	req := surfClient.Get(u)
-	resp := req.Do()
-	if !resp.IsOk() {
-		log.Fatalf("surfClient.Get(): %s", resp.Err())
+	resp, err := surfClient.Get(u)
+	if err != nil {
+		log.Fatal("surfClient.Get: %v", err)
 	}
-	fmt.Println(string(resp.Ok().Body.String()))
+	defer resp.Body.Close()
+	if resp.StatusCode != 200 {
+		log.Fatal("surfclient status: %q", resp.StatusCode)
+	}
+
+	body, err := io.ReadAll(resp.Body)
+	if err != nil {
+		log.Fatal("read response body: %v", err)
+	}
+	fmt.Print(string(body))
 }
