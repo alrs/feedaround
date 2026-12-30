@@ -3,7 +3,7 @@ feedaround
 Some RSS feeds are stuck behind incorrectly configured CDN filters that reject
 newsreaders as though they were ML drone zombies coming to scrape.
 
-feedaround uses https://github.com/enetx/surf to mimic a desktop browser well
+feedaround uses https://codeberg.org/enetx/surf to mimic a desktop browser well
 enough to get around the fingerprinting that blocks newsboat in some
 unfortunate situations.
 
